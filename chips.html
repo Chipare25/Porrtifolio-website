@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simbarashe Chipare - Portfolio</title>
+  <style>
+    /* Base Reset */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; line-height:1.6; background:#0d1b2a; color:#fff; scroll-behavior:smooth; }
+
+    a { text-decoration:none; color:#fff; }
+
+    /* Navbar */
+    header {
+      position: fixed; top:0; left:0; width:100%; background: rgba(27,38,59,0.95);
+      padding:15px 30px; display:flex; justify-content:space-between; align-items:center; z-index:1000;
+    }
+    header h1 { font-size:20px; font-weight:bold; color:#4cc9f0; }
+    nav ul { display:flex; list-style:none; }
+    nav ul li { margin-left:20px; }
+    nav ul li a { font-weight:bold; transition:color 0.3s; }
+    nav ul li a:hover { color:#4cc9f0; }
+    .menu-toggle { display:none; font-size:24px; cursor:pointer; }
+
+    /* Sections */
+    section { min-height:100vh; padding:100px 20px 50px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; opacity:0; transform: translateY(50px); transition: all 1s ease; scroll-margin-top:80px; }
+    section.visible { opacity:1; transform: translateY(0); }
+
+    h2 { font-size:28px; margin-bottom:20px; color:#4cc9f0; }
+    p { max-width:700px; margin-bottom:20px; }
+
+    /* Home Section */
+    #home { background:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c') no-repeat center center/cover; position:relative; color:#fff; }
+    #home::before { content:""; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(13,27,42,0.8); z-index:0; }
+    #home .content { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; }
+    #home h2 { font-size:36px; }
+
+    /* Skills */
+    .skills-grid { display:grid; grid-template-columns:1fr; gap:20px; width:100%; max-width:600px; margin-bottom:50px; }
+    .skill-bar { text-align:left; }
+    .skill-bar span { display:block; font-weight:bold; margin-bottom:5px; }
+    .bar-bg { background:#1b263b; border-radius:20px; overflow:hidden; height:25px; }
+    .bar-fill { background:#4cc9f0; height:100%; width:0; border-radius:20px; text-align:right; padding-right:10px; line-height:25px; color:#000; font-weight:bold; }
+
+    /* Projects */
+    .projects-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px; width:100%; max-width:1000px; margin-bottom:50px; }
+    .project { background:#1b263b; padding:20px; border-radius:10px; transition: transform 0.3s; opacity:0; transform: translateY(30px); }
+    .project.visible { opacity:1; transform:translateY(0); }
+    .project h3 { margin-bottom:10px; color:#4cc9f0; }
+
+    /* Contact Form */
+    form { width:100%; max-width:500px; display:flex; flex-direction:column; gap:15px; margin-bottom:50px; }
+    input, textarea, button { padding:12px; border:none; border-radius:6px; font-size:16px; }
+    input, textarea { background:#0d1b2a; color:#fff; }
+    button { background:#4cc9f0; color:#000; font-weight:bold; cursor:pointer; transition:background 0.3s; }
+    button:hover { background:#3a86ff; }
+
+    /* Footer */
+    footer { text-align:center; padding:20px; background:#1b263b; font-size:14px; border-top:1px solid #333; }
+
+    /* Responsive */
+    @media(max-width:768px){
+      nav ul { position:absolute; top:70px; right:0; background:#1b263b; flex-direction:column; width:200px; display:none; }
+      nav ul.active{ display:flex; }
+      nav ul li { margin:15px 0; text-align:center; }
+      .menu-toggle { display:block; color:#fff; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h1>Simbarashe Chipare</h1>
+    <span class="menu-toggle">&#9776;</span>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home">
+    <div class="content">
+      <h2>Hi, I'm <span style="color:#4cc9f0;">Simbarashe</span></h2>
+      <p>Frontend Developer passionate about building clean, responsive, and user-friendly web applications.</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>I am an Information Technology student and aspiring Frontend Developer
+         with a passion for coding, AI, and web development. I enjoy building 
+         responsive, user-friendly websites using HTML, CSS, and JavaScript. 
+         Recently, I created a weather app that fetches real-time data from an API,
+          which strengthened my problem-solving and programming skills. I am eager to
+           continue learning, experimenting with new technologies, and
+         contributing to impactful projects in the tech industry.</p>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-bar">
+        <span>HTML - 90%</span>
+        <div class="bar-bg"><div class="bar-fill" data-fill="90%">90%</div></div>
+      </div>
+      <div class="skill-bar">
+        <span>CSS - 85%</span>
+        <div class="bar-bg"><div class="bar-fill" data-fill="85%">85%</div></div>
+      </div>
+      <div class="skill-bar">
+        <span>JavaScript - 80%</span>
+        <div class="bar-bg"><div class="bar-fill" data-fill="80%">80%</div></div>
+      </div>
+      <div class="skill-bar">
+        <span>Responsive Design - 95%</span>
+        <div class="bar-bg"><div class="bar-fill" data-fill="95%">95%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project">
+        <h3>Portfolio Website</h3>
+        <p>A fully responsive personal portfolio website built with HTML, CSS, and JavaScript.</p>
+      </div>
+      <div class="project">
+        <h3>Weather App</h3>
+        <p>Real-time weather app fetching data from API with dynamic design and responsive layout.</p>
+      </div>
+      <div class="project">
+        <h3>Task Manager</h3>
+        <p>Interactive To-Do app with add, edit, delete, and persistent storage functionality.</p>
+      </div>
+      <div class="project">
+        <h3>Expense Tracker</h3>
+        <p>A finance tracker that displays income, expenses, and a summary dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+<section id="contact">
+  <h2>Contact Me</h2>
+  <p>You can reach me via email, phone, or check out my GitHub projects:</p>
+  <div style="margin-bottom:30px;">
+    <p><strong>Email:</strong> <a href="simbarashechipare0@gmail.com">simbarashechipare0@gmail.com</a></p>
+    <p><strong>Phone:</strong> <a href="tel:+27626974575">+27 62 697 4575</a></p>
+    <p><strong>GitHub:</strong> <a href="https://github.com/yourusername" target="_blank">github.com/yourusername</a></p>
+  </div>
+  
+</section>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Simbarashe Chipare. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("nav ul");
+    menuToggle.addEventListener("click", () => navLinks.classList.toggle("active"));
+
+    // Animate skill bars and sections
+    const skillBars = document.querySelectorAll('.bar-fill');
+    const sections = document.querySelectorAll('section');
+    const projects = document.querySelectorAll('.project');
+
+    function animateOnScroll() {
+      const triggerBottom = window.innerHeight / 1.2;
+
+      // Section fade-in
+      sections.forEach(section => {
+        const sectionTop = section.getBoundingClientRect().top;
+        if(sectionTop < triggerBottom) section.classList.add('visible');
+      });
+
+      // Skill bars
+      skillBars.forEach(bar => {
+        const barTop = bar.getBoundingClientRect().top;
+        if(barTop < triggerBottom) bar.style.width = bar.getAttribute('data-fill');
+      });
+
+      // Project fade-in
+      projects.forEach(project => {
+        const projTop = project.getBoundingClientRect().top;
+        if(projTop < triggerBottom) project.classList.add('visible');
+      });
+    }
+
+    window.addEventListener('scroll', animateOnScroll);
+    window.addEventListener('load', animateOnScroll);
+  </script>
+
+</body>
+</html>
+
